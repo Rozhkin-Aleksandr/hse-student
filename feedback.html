@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Обратная связь — Я студент ВШЭ</title>
+    <link rel="icon" href="assets/book.svg">
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <span class="brand">Студенческий дневник</span>
+            <nav aria-label="Основное меню">
+                <a href="index.html">Главная</a>
+                <a href="feedback.html" aria-current="page">Обратная связь</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <h1>Обратная связь</h1>
+        <p>Что добавить в мой дневник? Поделись идеей или задай вопрос по конспекту.</p>
+        <p class="note">Это учебная форма. Можно проверить и посмотреть свой отзыв. Он останется в браузере.</p>
+
+        <form id="feedback">
+            <fieldset>
+                <legend>О тебе</legend>
+                <p><label for="student">Имя (обязательно)</label><br>
+                    <input type="text" id="student" name="student" required></p>
+                <p><label for="email">Электронная почта</label><br>
+                    <input type="email" id="email" name="email" placeholder="name@example.com"></p>
+                <p><label for="course">Курс</label><br>
+                    <input list="courses" id="course" name="course">
+                    <datalist id="courses"><option value="1 курс"></option><option value="2 курс"></option><option value="3 курс"></option><option value="4 курс"></option></datalist></p>
+            </fieldset>
+            <fieldset>
+                <legend>Твой отзыв</legend>
+                <p><label for="topic">Тема</label><br>
+                    <select id="topic" name="topic">
+                        <optgroup label="Учёба"><option>Конспект</option><option>Практическое задание</option></optgroup>
+                        <optgroup label="Дневник"><option>Идея для страницы</option><option>Другое</option></optgroup>
+                    </select></p>
+                <p>Как часто ты читаешь дневник?<br>
+                    <label><input type="radio" name="visit" value="first" checked> Впервые</label>
+                    <label><input type="radio" name="visit" value="often"> Иногда захожу</label></p>
+                <p><label for="rating">Насколько понятен конспект?</label><br>
+                    <input type="range" id="rating" name="rating" min="1" max="5" value="3">
+                    <output id="score" for="rating">3</output> из 5</p>
+                <p><label for="message">Сообщение (обязательно)</label><br>
+                    <textarea id="message" name="message" rows="4" cols="32" required></textarea></p>
+                <label><input type="checkbox" name="example"> Хочу больше примеров кода</label>
+            </fieldset>
+            <button type="submit" id="preview" disabled>Посмотреть отзыв</button>
+            <button type="reset">Очистить</button>
+            <noscript>Для предпросмотра отзыва включи JavaScript.</noscript>
+        </form>
+        <dialog id="result" aria-labelledby="result-title">
+            <h2 id="result-title">Твой отзыв</h2>
+            <p id="author"></p>
+            <p id="reply"></p>
+            <form method="dialog"><button>Вернуться к форме</button></form>
+        </dialog>
+    </main>
+    <footer>
+        <svg width="20" height="16" viewBox="0 0 72 56" aria-hidden="true"><path d="M4 8 Q20 3 36 11 Q52 3 68 8 V47 Q51 42 36 50 Q21 42 4 47 Z M36 11 V49" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+        <span>Я — студент ВШЭ</span> · Учебный сайт
+    </footer>
+    <script>
+        var feedback = document.getElementById("feedback");
+        var rating = document.getElementById("rating");
+        var score = document.getElementById("score");
+        document.getElementById("preview").disabled = false;
+        rating.oninput = function () {
+            score.value = rating.value;
+        };
+        feedback.onsubmit = function (event) {
+            event.preventDefault();
+            document.getElementById("author").textContent = document.getElementById("student").value + " · " + document.getElementById("topic").value;
+            document.getElementById("reply").textContent = document.getElementById("message").value;
+            document.getElementById("result").showModal();
+        };
+    </script>
+</body>
+</html>

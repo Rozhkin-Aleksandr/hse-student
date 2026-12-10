@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base target="_self">
+    <title>Я — студент ВШЭ</title>
+    <link rel="icon" href="assets/book.svg">
+    <style>
+        img, video { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <span class="brand">Студенческий дневник</span>
+            <nav aria-label="Основное меню">
+                <a href="index.html" aria-current="page">Главная</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div>
+                <h1>Я — студент ВШЭ</h1>
+                <p>На этой неделе я собираю свою первую веб-страницу. На лекции записываю теги в тетрадь, а после пары проверяю каждый пример в браузере.</p>
+                <p>Больше всего мне нравится момент, когда <strong>строчка кода</strong> превращается в ссылку и по ней уже можно перейти.</p>
+                <a href="#schedule">Моё расписание на день ↓</a>
+            </div>
+            <figure>
+                <picture>
+                    <source srcset="assets/notes.png" type="image/png">
+                    <img src="assets/notes.png" width="400" height="240" alt="Лист конспекта с тегами header, nav, main и footer" usemap="#notebook">
+                </picture>
+                <map name="notebook">
+                    <area shape="default" href="#notes" alt="Перейти к записям с пары">
+                </map>
+                <figcaption>Лист из моей тетради по HTML</figcaption>
+            </figure>
+        </section>
+
+        <section id="schedule">
+            <h2>Один учебный день</h2>
+            <table>
+                <caption>Мой план на четверг</caption>
+                <colgroup><col><col><col></colgroup>
+                <thead>
+                    <tr><th scope="col">Начало</th><th scope="col">Занятие</th><th scope="col">Где</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><time datetime="09:30">09:30</time></td><td>Лекция по HTML</td><td>В аудитории</td></tr>
+                    <tr><td><time datetime="11:10">11:10</time></td><td>Практика по вёрстке</td><td>В компьютерном классе</td></tr>
+                    <tr><td><time datetime="14:00">14:00</time></td><td>Работа над ДЗ</td><td>В библиотеке</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="2">Всего занятий в плане</th><td><data value="3">3</data></td></tr></tfoot>
+            </table>
+        </section>
+
+        <section id="notes">
+            <h2>Записи с пары</h2>
+            <article>
+                <h3>Как собрать страницу</h3>
+                <ol>
+                    <li>Создать файл <code>index.html</code>.</li>
+                    <li>Добавить заголовок и абзац текста.</li>
+                    <li>Открыть файл в браузере и проверить ссылки.</li>
+                </ol>
+                <details>
+                    <summary>Посмотреть мой конспект</summary>
+                    <h4>Структура документа</h4>
+                    <p>В <code>head</code> пишу название вкладки, в <code>body</code> размещаю всё, что увижу на странице.</p>
+                    <h5>Навигация внутри body</h5>
+                    <p>Ссылки на обе страницы я объединил тегом <mark>nav</mark>.</p>
+                    <h6>Пример ссылки</h6>
+                    <p><code>&lt;a href="feedback.html"&gt;Обратная связь&lt;/a&gt;</code></p>
+                </details>
+                <details>
+                    <summary>Посмотреть три шага на видео</summary>
+                    <video controls preload="none" width="400" height="240">
+                        <source src="assets/steps.mp4" type="video/mp4">
+                        <track src="assets/steps.vtt" kind="captions" srclang="ru" label="Русские">
+                        <a href="assets/steps.mp4">Открыть видео</a>
+                    </video>
+                </details>
+            </article>
+            <aside>
+                <h3>Что беру на пары</h3>
+                <ul><li>Ноутбук и зарядку</li><li>Тетрадь в клетку</li><li>Наушники для библиотеки</li></ul>
+                <details>
+                    <summary>Что у меня в тетради</summary>
+                    <object data="assets/book.svg" type="image/svg+xml" width="72" height="56">
+                        <!-- param показан в лекции. Сейчас этот тег устарел. -->
+                        <param name="title" value="Тетрадь">
+                        <embed src="assets/book.svg" type="image/svg+xml" width="72" height="56" title="Тетрадь">
+                    </object>
+                    <dl>
+                        <dt>Конспект</dt><dd>Короткие примеры тегов с лекции.</dd>
+                        <dt>Практика</dt><dd>Вопросы, которые хочу проверить на компьютере.</dd>
+                    </dl>
+                </details>
+                <details>
+                    <summary>Как я делю время на подготовку</summary>
+                    <p><em>25 минут</em> занимаюсь и <em>5 минут</em> отдыхаю.<br>Полоска показывает один такой цикл.</p>
+                    <canvas id="timer" width="240" height="16" aria-label="25 минут работы, 5 минут отдыха">25 минут работы, 5 минут отдыха.</canvas>
+                    <p>Таким сигналом заканчивается мой таймер.</p>
+                    <audio controls preload="none"><source src="assets/timer.wav" type="audio/wav"></audio>
+                </details>
+            </aside>
+        </section>
+        <hr>
+        <p>Есть свой способ запоминать теги? <a href="feedback.html">Напиши мне</a>.</p>
+    </main>
+    <footer><span>Я — студент ВШЭ</span> · Учебный сайт</footer>
+    <script>
+        var pen = document.getElementById("timer").getContext("2d");
+        pen.fillStyle = "#294e94";
+        pen.fillRect(0, 0, 200, 16);
+        pen.fillStyle = "#d49a46";
+        pen.fillRect(200, 0, 40, 16);
+    </script>
+    <noscript>Цикл таймера состоит из 25 минут работы и 5 минут отдыха.</noscript>
+</body>
+</html>
