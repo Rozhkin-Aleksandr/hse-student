@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f7f6f1;
+    color: #242f3e;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #203b71;
+    color: white;
+}
+.bar, main, footer {
+    max-width: 960px;
+    margin: auto;
+    padding: 18px 24px;
+}
+.bar, nav, .intro {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.bar { justify-content: space-between; }
+.brand { font-family: Georgia, serif; font-size: 22px; }
+nav { flex-wrap: wrap; }
+nav > a { color: white; text-decoration: none; }
+nav a[aria-current="page"] { border-bottom: 2px solid #f4c578; }
+a { color: #264b92; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { margin: 24px 0 16px; font-size: 48px; color: #203b71; }
+h2 { margin: 0 0 18px; font-size: 30px; }
+.intro { padding: 22px 0; gap: 32px; }
+.intro > div { flex: 1; }
+figure { margin: 0; width: 44%; }
+img, video { max-width: 100%; height: auto; }
+figcaption, caption { color: #4a5967; font-size: 15px; }
+main section { scroll-margin-top: 85px; }
+#schedule { border-top: 2px solid #294e94; padding: 24px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid #c5cbd0; text-align: left; }
+thead { background: #e6ecf4; }
+ul { list-style-type: square; }
+ol { list-style-type: decimal-leading-zero; }
+li::marker { color: #294e94; font-weight: bold; }
+summary { color: #264b92; cursor: pointer; }
+details { margin: 10px 0; }
+footer { margin-top: 28px; border-top: 1px solid #c5cbd0; color: #485564; }
+.note { max-width: 650px; padding: 10px 16px; background: #fff2d9; }
+#feedback { max-width: 650px; }
+fieldset { margin: 18px 0; padding: 16px 20px; border: 1px solid #bac6d3; background: white; }
+input, select, textarea, button { max-width: 100%; font: inherit; }
+input[type="text"], input[type="email"], input[list], select, textarea {
+    width: 100%;
+    margin-top: 4px;
+    border: 1px solid #9faab8;
+    padding: 7px;
+}
+textarea { resize: vertical; }
+button { padding: 8px 14px; cursor: pointer; }
+button[type="submit"] { background: #203b71; color: white; border: 2px solid #203b71; }
+dialog { width: 420px; max-width: 90%; border: 1px solid #78869d; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+    header { position: static; }
+    .bar, .intro { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .bar, main, footer { padding: 14px 16px; }
+    figure { width: 100%; }
+    h1 { font-size: 36px; }
+    th, td { padding: 5px; font-size: 15px; }
+    audio { max-width: 100%; }
+}
+
+@media print {
+    nav { display: none !important; }
+    header { position: static; }
+}

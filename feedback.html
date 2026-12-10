@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Обратная связь — Я студент ВШЭ</title>
+    <title>Обратная связь — Студенческий дневник</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="assets/book.svg">
+    <style>
+        legend { font-weight: bold; }
+        #reply { white-space: pre-wrap; }
+    </style>
 </head>
 <body>
     <header>
@@ -18,8 +23,8 @@
     </header>
     <main>
         <h1>Обратная связь</h1>
-        <p>Что добавить в мой дневник? Поделись идеей или задай вопрос по конспекту.</p>
-        <p class="note">Это учебная форма. Можно проверить и посмотреть свой отзыв. Он останется в браузере.</p>
+        <p>Какой пример стоит добавить в конспект?</p>
+        <p class="note" style="border-left: 3px solid #d49a46;">Отзыв можно посмотреть в этом браузере.</p>
 
         <form id="feedback">
             <fieldset>
@@ -39,15 +44,11 @@
                         <optgroup label="Учёба"><option>Конспект</option><option>Практическое задание</option></optgroup>
                         <optgroup label="Дневник"><option>Идея для страницы</option><option>Другое</option></optgroup>
                     </select></p>
-                <p>Как часто ты читаешь дневник?<br>
-                    <label><input type="radio" name="visit" value="first" checked> Впервые</label>
-                    <label><input type="radio" name="visit" value="often"> Иногда захожу</label></p>
                 <p><label for="rating">Насколько понятен конспект?</label><br>
                     <input type="range" id="rating" name="rating" min="1" max="5" value="3">
                     <output id="score" for="rating">3</output> из 5</p>
                 <p><label for="message">Сообщение (обязательно)</label><br>
                     <textarea id="message" name="message" rows="4" cols="32" required></textarea></p>
-                <label><input type="checkbox" name="example"> Хочу больше примеров кода</label>
             </fieldset>
             <button type="submit" id="preview" disabled>Посмотреть отзыв</button>
             <button type="reset">Очистить</button>
@@ -66,16 +67,15 @@
     </footer>
     <script>
         var feedback = document.getElementById("feedback");
-        var rating = document.getElementById("rating");
-        var score = document.getElementById("score");
+        var fields = feedback.elements;
         document.getElementById("preview").disabled = false;
-        rating.oninput = function () {
-            score.value = rating.value;
+        fields.rating.oninput = function () {
+            fields.score.value = fields.rating.value;
         };
         feedback.onsubmit = function (event) {
             event.preventDefault();
-            document.getElementById("author").textContent = document.getElementById("student").value + " · " + document.getElementById("topic").value;
-            document.getElementById("reply").textContent = document.getElementById("message").value;
+            document.getElementById("author").textContent = fields.student.value + " · " + fields.topic.value;
+            document.getElementById("reply").textContent = fields.message.value;
             document.getElementById("result").showModal();
         };
     </script>

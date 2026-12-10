@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <base target="_self">
     <title>Я — студент ВШЭ</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="assets/book.svg">
     <style>
-        img, video { max-width: 100%; height: auto; }
+        figcaption { font-style: italic; }
+        caption { text-align: left; }
     </style>
 </head>
 <body>
@@ -25,9 +27,8 @@
         <section class="intro">
             <div>
                 <h1>Я — студент ВШЭ</h1>
-                <p>На этой неделе я собираю свою первую веб-страницу. На лекции записываю теги в тетрадь, а после пары проверяю каждый пример в браузере.</p>
-                <p>Больше всего мне нравится момент, когда <strong>строчка кода</strong> превращается в ссылку и по ней уже можно перейти.</p>
-                <a href="#schedule">Моё расписание на день ↓</a>
+                <p>Я учусь в Вышке. В четверг после лекции по HTML у меня практика, а после обеда я иду в библиотеку доделывать <strong style="color: #294e94;">домашку</strong>.</p>
+                <a href="#schedule">Расписание на четверг</a>
             </div>
             <figure>
                 <picture>
@@ -91,7 +92,7 @@
                 <details>
                     <summary>Что у меня в тетради</summary>
                     <object data="assets/book.svg" type="image/svg+xml" width="72" height="56">
-                        <!-- param показан в лекции. Сейчас этот тег устарел. -->
+                        <!-- Значок тетради -->
                         <param name="title" value="Тетрадь">
                         <embed src="assets/book.svg" type="image/svg+xml" width="72" height="56" title="Тетрадь">
                     </object>
@@ -102,7 +103,7 @@
                 </details>
                 <details>
                     <summary>Как я делю время на подготовку</summary>
-                    <p><em>25 минут</em> занимаюсь и <em>5 минут</em> отдыхаю.<br>Полоска показывает один такой цикл.</p>
+                    <p><em style="font-weight: bold;">25 минут</em> занимаюсь и <em>5 минут</em> отдыхаю.<br>Полоска показывает один такой цикл.</p>
                     <canvas id="timer" width="240" height="16" aria-label="25 минут работы, 5 минут отдыха">25 минут работы, 5 минут отдыха.</canvas>
                     <p>Таким сигналом заканчивается мой таймер.</p>
                     <audio controls preload="none"><source src="assets/timer.wav" type="audio/wav"></audio>
@@ -110,7 +111,7 @@
             </aside>
         </section>
         <hr>
-        <p>Есть свой способ запоминать теги? <a href="feedback.html">Напиши мне</a>.</p>
+        <p><a href="feedback.html">Оставить отзыв о конспекте</a></p>
     </main>
     <footer><span>Я — студент ВШЭ</span> · Учебный сайт</footer>
     <script>
